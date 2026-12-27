@@ -1,0 +1,17 @@
+# Node.js dependencies
+node_modules/
+
+# Java / Maven generated files
+target/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Environment files (may contain secrets)
+.env
+.env.*
+!.env.example

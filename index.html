@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Infrastructure Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>InfraWatch</h2>
+        <a href="#overview">Overview</a>
+        <a href="#approach">Project Approach</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#anomaly">Anomaly Detection</a>
+        <a href="#usecases">Use Cases</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#monitoring">Live Monitoring</a>
+        <a href="#map">Project Map</a>
+<a href="#projects">Projects</a>
+<a href="#reports">Reports</a>
+    </nav>
+
+    <!-- Overview -->
+    <header id="overview">
+        <h1>Government Infrastructure Monitoring
+            &amp; Anomaly Detection</h1>
+
+        <p class="intro">
+            Monitor infrastructure projects, detect unusual patterns,
+            and improve project performance with data-driven insights.
+        </p>
+        
+    </header>
+
+    <!-- Overview Cards -->
+    <section class="cards">
+        <div class="card">
+            <h2>Project Monitoring</h2>
+            <p>Track infrastructure projects and monitor their progress.</p>
+        </div>
+
+        <div class="card">
+            <h2>Anomaly Detection</h2>
+            <p>Identify unusual activities and potential project issues.</p>
+        </div>
+
+        <div class="card">
+            <h2>Data Insights</h2>
+            <p>Analyze project data and generate useful insights.</p>
+        </div>
+    </section>
+
+    <!-- Project Approach -->
+    <section id="approach" class="section">
+        <h2>Project Approach</h2>
+        
+<div class="approach-cards">
+
+    <div class="card">
+        <h3>01. Sensors</h3>
+        <p>Collect infrastructure data such as road conditions, bridge vibrations, water levels and electrical readings.</p>
+    </div>
+
+    <div class="card">
+        <h3>02. Data Transmission</h3>
+        <p>Transmit collected sensor data securely to the monitoring system for further processing.</p>
+    </div>
+
+    <div class="card">
+        <h3>03. Cloud Storage</h3>
+        <p>Store historical infrastructure data for monitoring, analysis and future reference.</p>
+    </div>
+
+    <div class="card">
+        <h3>04. AI/ML Engine</h3>
+        <p>Analyze incoming data, identify unusual patterns and generate anomaly alerts.</p>
+    </div>
+
+    <div class="card">
+        <h3>05. User Interface</h3>
+        <p>Display project status, anomaly alerts and monitoring reports through a dashboard.</p>
+    </div>
+
+</div>
+  </section>      
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section">
+        <h2>Project Dashboard</h2>
+        <p class="note">Demo data for project presentation</p>
+
+        <div class="dashboard-cards">
+            <div class="dash-card">
+                <h3>Total Projects</h3>
+                <p>24</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Completed</h3>
+                <p>15</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Under Progress</h3>
+                <p>9</p>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <h3>Overall Project Progress</h3>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">
+                    75%
+                </div>
+            </div>
+
+            <div class="progress-buttons">
+                <button type="button" onclick="changeProgress(-10)">-10%</button>
+                <button type="button"onclick="changeProgress(10)">+10%</button>
+            </div>
+        </div>
+
+        <!-- Performance Graph -->
+        <div class="graph-section">
+            <h2>Project Performance Graph</h2>
+
+            <div class="bar-container">
+                <div class="bar bar1" id="roadBar">75%</div>
+                <div class="bar bar2" id="bridgeBar">60%</div>
+                <div class="bar bar3">90%</div>
+                <div class="bar bar4">45%</div>
+            </div>
+
+            <div class="bar-labels">
+                <span>Roads</span>
+                <span>Bridges</span>
+                <span>Buildings</span>
+                <span>Water</span>
+            </div>
+        </div>
+    </section>
+    <!-- Live Sensor Monitoring -->
+<section id="monitoring" class="section">
+
+    <h2>Live Infrastructure Monitoring</h2>
+
+    <p class="note">
+        Simulated sensor readings for demonstration
+    </p>
+
+    <div class="sensor-grid">
+
+        <div class="sensor-card">
+            <h3>Temperature</h3>
+            <p id="temperature">-- °C</p>
+            <span>Normal Range: 20-40 °C</span>
+        </div>
+
+        <div class="sensor-card">
+            <h3>Water Level</h3>
+            <p id="waterLevel">-- %</p>
+            <span>Normal Range: 20-80%</span>
+        </div>
+
+        <div class="sensor-card">
+            <h3>Bridge Vibration</h3>
+            <p id="vibration">-- mm/s</p>
+            <span>Demo Threshold: 5 mm/s</span>
+        </div>
+
+        <div class="sensor-card">
+            <h3>Road Condition</h3>
+            <p id="roadCondition">--</p>
+            <span>Condition Monitoring</span>
+        </div>
+
+    </div>
+
+    <p id="sensorStatus" class="sensor-status">
+        Waiting for sensor data...
+    </p>
+
+</section>
+<!-- Project Management -->
+<section id="projects" class="section">
+
+    <h2>Infrastructure Project Management</h2>
+
+    <input
+        type="text"
+        id="projectSearch"
+        placeholder="Search projects..."
+    >
+
+    <select id="statusFilter">
+        <option value="all">All Projects</option>
+        <option value="Completed">Completed</option>
+        <option value="Ongoing">Ongoing</option>
+        <option value="Delayed">Delayed</option>
+    </select>
+    
+
+    <div class="table-wrapper">
+
+        <table id="projectTable">
+
+            <thead>
+                <tr>
+                    <th>Project Name</th>
+                    <th>Location</th>
+                    <th>Budget</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Bhopal Road Development</td>
+                    <td>Bhopal</td>
+                    <td>₹50 Lakh</td>
+                    <td>75%</td>
+                    <td>Ongoing</td>
+                </tr>
+
+                <tr>
+                    <td>Bridge Construction</td>
+                    <td>Indore</td>
+                    <td>₹80 Lakh</td>
+                    <td>45%</td>
+                    <td>Delayed</td>
+                </tr>
+
+                <tr>
+                    <td>Water Supply Project</td>
+                    <td>Jabalpur</td>
+                    <td>₹35 Lakh</td>
+                    <td>100%</td>
+                    <td>Completed</td>
+                </tr>
+
+                <tr>
+                    <td>Public Building Project</td>
+                    <td>Ujjain</td>
+                    <td>₹60 Lakh</td>
+                    <td>60%</td>
+                    <td>Ongoing</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+    
+</section>
+
+<!-- Interactive Project Map -->
+<section id="map" class="section">
+
+    <h2>Infrastructure Project Location Map</h2>
+
+    <p class="note">
+        Monitor infrastructure projects across Madhya Pradesh
+    </p>
+
+    <div class="map-legend">
+        <span>🟢 Completed</span>
+        <span>🟡 Ongoing</span>
+        <span>🔴 Delayed</span>
+    </div>
+
+    <div id="projectMap"></div>
+
+    <div id="mapProjectDetails">
+        Select a project marker to view details.
+    </div>
+
+</section>
+    
+<!-- Anomaly Detection -->
+
+<section id="anomaly" class="section">
+
+    <h2>Project Cost Anomaly Detection</h2>
+
+    <p>Enter project costs to identify unusual variations.</p>
+
+    <label for="projectCost">Actual Project Cost (₹)</label>
+
+    <input
+        type="number"
+        id="projectCost"
+        value="150000"
+    >
+
+    <label for="expectedCost">Expected Project Cost (₹)</label>
+
+    <input
+        type="number"
+        id="expectedCost"
+        value="100000"
+    >
+
+    <button onclick="checkAnomaly()">
+        Check Cost Anomaly
+    </button>
+
+    <p id="anomalyResult">
+        Click the button to check project cost.
+    </p>
+
+    <h3>Recent Anomaly Alerts</h3>
+
+    <div id="alertList">
+        <p>No alerts generated yet.</p>
+    </div>
+
+</section>
+
+    <!-- Use Cases -->
+    <section id="usecases" class="section">
+        <h2>Infrastructure Use Cases</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Roads & Bridges</h3>
+                <p>Monitor road conditions and bridge vibrations.</p>
+            </div>
+
+            <div class="card">
+                <h3>Water & Sewage</h3>
+                <p>Monitor water supply and utility systems.</p>
+            </div>
+
+            <div class="card">
+                <h3>Electrical Grids</h3>
+                <p>Identify unusual patterns in power systems.</p>
+            </div>
+
+            <div class="card">
+                <h3>Public Buildings</h3>
+                <p>Monitor safety and infrastructure usage.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Reports -->
+<section id="reports" class="section">
+
+    <h2>Reports & Analytics</h2>
+
+    <div class="card report-card">
+
+        <h3>Infrastructure Monitoring Report</h3>
+
+        <p>
+            Download project information and monitoring
+            records in CSV format.
+        </p>
+
+        <button onclick="downloadReport()">
+            Download CSV Report
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="section">
+        <h2>Project Roadmap</h2>
+
+        <div class="roadmap-list">
+            <p>✔ Validate the system using real field data</p>
+            <p>✔ Refine anomaly alert thresholds</p>
+            <p>➜ Explore drone-based monitoring</p>
+            <p>➜ Improve predictive AI analysis</p>
+            <p>➜ Expand towards smart city infrastructure</p>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="section conclusion">
+        <h2>Conclusion</h2>
+
+        <p>
+            Monitor continuously, detect anomalies earlier,
+            and help infrastructure officials make informed decisions.
+        </p>
+    </section>
+
+    <footer>
+        <p>InfraWatch | Government Infrastructure Monitoring</p>
+        <p>B.Tech Project Presentation</p>
+    </footer>
+<!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- InfraWatch JavaScript -->
+<script src="./infrastructure-monitoring/script.js"></script>
+
+</body>
+</html>
+   
